@@ -226,7 +226,7 @@ select:focus {
 }
 
 .share-line {
-  background: #06c755;
+  background: #333;
   color: #fff;
 }
 
@@ -249,7 +249,7 @@ select:focus {
   align-items: center;
   gap: 8px;
   padding: 12px 28px;
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  background: #333;
   color: #fff;
   text-decoration: none;
   border-radius: 6px;
