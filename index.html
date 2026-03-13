@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月星座診断</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <h1>月星座診断</h1>
+      </header>
+
+      <p class="intro"><strong>誕生日と生まれた時間</strong>からあなたの月星座を診断します。</p>
+      <p class="intro-sub">月は約2.5日で星座を移動するため、出生時間で結果が変わることがあります。</p>
+
+      <form id="birthForm">
+        <div class="form-row">
+          <label>生年月日</label>
+          <div class="inputs">
+            <select id="birthYear" required><option value="">年</option></select>
+            <select id="birthMonth" required><option value="">月</option></select>
+            <select id="birthDay" required><option value="">日</option></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>出生時間 <span class="hint">わからない場合は12:00</span></label>
+          <div class="inputs">
+            <select id="birthHour" required><option value="">時</option></select>
+            <select id="birthMinute" required><option value="">分</option></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>出生地</label>
+          <select id="birthPlace" required><option value="">都道府県を選択</option></select>
+        </div>
+
+        <button type="submit" class="submit-btn">診断する</button>
+      </form>
+
+      <section id="result" class="result-section" style="display: none;">
+        <div class="result-content">
+          <span class="result-label">あなたの月星座は</span>
+          <span class="result-icon" id="moonIcon">♋</span>
+          <span class="result-sign" id="resultSign">蟹座</span>
+        </div>
+        <p id="resultDescription" class="result-desc"></p>
+        <div class="share-buttons">
+          <a id="shareX" href="#" target="_blank" class="share-btn share-x">𝕏</a>
+          <a id="shareLine" href="#" target="_blank" class="share-btn share-line">LINE</a>
+        </div>
+
+        <div class="instagram-cta">
+          <p>もっと詳しい月星座の世界を知りたい方へ</p>
+          <a href="https://www.instagram.com/hoshi_no_honyakuka/" target="_blank" class="instagram-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagramをフォロー
+          </a>
+          <span class="instagram-sub">毎日の星座占い・詳しい鑑定情報を配信中</span>
+        </div>
+      </section>
+
+      <p class="note">結果がしっくりこない場合は前後の星座も参考に</p>
+    </div>
+
+    <footer>© 2025 月星座診断</footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
