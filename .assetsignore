@@ -1,0 +1,9 @@
+.git
+.assetsignore
+wrangler.jsonc
+docs
+scripts
+AGENTS.md
+CLAUDE.md
+.env.example
+*.md
