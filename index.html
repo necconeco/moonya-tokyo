@@ -11,72 +11,138 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>月星座診断</title>
+  <title>月星座診断｜moonya</title>
+  <meta name="description" content="生年月日と出生時間から、あなたの月星座を無料で診断。月星座は心の奥の「素の自分」をあらわす星です。">
+  <meta property="og:title" content="月星座診断｜moonya">
+  <meta property="og:description" content="生年月日と出生時間から、あなたの月星座を無料で診断。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F2E5E5">
+  <link rel="canonical" href="https://moonya.tokyo/">
+  <meta property="og:url" content="https://moonya.tokyo/">
+  <meta property="og:image" content="https://moonya.tokyo/assets/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <header>
-        <h1>月星座診断</h1>
-      </header>
+  <header class="hero">
+    <img src="assets/logo.png" alt="moonya" class="logo" width="1338" height="220">
+    <div class="phases" aria-hidden="true" id="heroPhases"></div>
+    <p class="eyebrow">月星座でわかる、素の自分</p>
+    <h1>月星座診断</h1>
+    <p class="lead">外に見せる顔ではなく、心の奥にある<br>「素の自分」の星を調べます。</p>
+  </header>
 
-      <p class="intro"><strong>誕生日と生まれた時間</strong>からあなたの月星座を診断します。</p>
-      <p class="intro-sub">月は約2.5日で星座を移動するため、出生時間で結果が変わることがあります。</p>
+  <main>
+    <section id="diagnose" class="diagnose">
+      <p class="note-top">月は約2.5日で星座を移るので、出生時間で結果が変わることがあります。</p>
 
       <form id="birthForm">
-        <div class="form-row">
-          <label>生年月日</label>
-          <div class="inputs">
-            <select id="birthYear" required><option value="">年</option></select>
-            <select id="birthMonth" required><option value="">月</option></select>
-            <select id="birthDay" required><option value="">日</option></select>
+        <fieldset class="field">
+          <legend class="label">生年月日</legend>
+          <div class="inputs three">
+            <select id="birthYear" aria-label="生まれた年" required><option value="">年</option></select>
+            <select id="birthMonth" aria-label="生まれた月" required><option value="">月</option></select>
+            <select id="birthDay" aria-label="生まれた日" required><option value="">日</option></select>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="form-row">
-          <label>出生時間 <span class="hint">わからない場合は12:00</span></label>
+        <fieldset class="field">
+          <legend class="label">出生時間<span class="hint">わからなければ12時0分</span></legend>
           <div class="inputs">
-            <select id="birthHour" required><option value="">時</option></select>
-            <select id="birthMinute" required><option value="">分</option></select>
+            <select id="birthHour" aria-label="生まれた時" required><option value="">時</option></select>
+            <select id="birthMinute" aria-label="生まれた分" required><option value="">分</option></select>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="form-row">
-          <label>出生地</label>
-          <select id="birthPlace" required><option value="">都道府県を選択</option></select>
+        <div class="field">
+          <label for="birthPlace" class="label">出生地</label>
+          <select id="birthPlace" required><option value="">都道府県</option></select>
         </div>
 
         <button type="submit" class="submit-btn">診断する</button>
       </form>
+    </section>
 
-      <section id="result" class="result-section" style="display: none;">
-        <div class="result-content">
-          <span class="result-label">あなたの月星座は</span>
-          <span class="result-icon" id="moonIcon">♋</span>
-          <span class="result-sign" id="resultSign">蟹座</span>
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="result-head">
+        <div class="result-moon" id="resultMoon" aria-hidden="true"></div>
+        <div class="result-tag"><span class="result-glyph" id="resultGlyph" aria-hidden="true"></span><span>あなたの月星座</span></div>
+        <p class="result-sign" id="resultSign">蟹座</p>
+        <p class="result-catch" id="resultCatch"></p>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <p id="resultDescription" class="result-desc"></p>
+
+      <div class="topics">
+        <div class="topic">
+          <h3 class="topic-title">安心できるもの</h3>
+          <p id="resultComfort" class="topic-body"></p>
         </div>
-        <p id="resultDescription" class="result-desc"></p>
-        <div class="share-buttons">
-          <a id="shareX" href="#" target="_blank" class="share-btn share-x">𝕏</a>
-          <a id="shareLine" href="#" target="_blank" class="share-btn share-line">LINE</a>
+        <div class="topic">
+          <h3 class="topic-title">心が疲れたときの回復法</h3>
+          <p id="resultRecovery" class="topic-body"></p>
         </div>
-
-        <div class="instagram-cta">
-          <p>もっと詳しい月星座の世界を知りたい方へ</p>
-          <a href="https://www.instagram.com/hoshi_no_honyakuka/" target="_blank" class="instagram-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            Instagramをフォロー
-          </a>
-          <span class="instagram-sub">毎日の星座占い・詳しい鑑定情報を配信中</span>
+        <div class="topic">
+          <h3 class="topic-title">本音がこぼれるサイン</h3>
+          <p id="resultHonne" class="topic-body"></p>
         </div>
-      </section>
+        <div class="topic">
+          <h3 class="topic-title">疲れがたまっているサイン</h3>
+          <p id="resultStress" class="topic-body"></p>
+        </div>
+      </div>
 
-      <p class="note">結果がしっくりこない場合は前後の星座も参考に</p>
-    </div>
+      <div class="share-image">
+        <button type="button" id="makeImage" class="outline-btn">結果を画像にする</button>
+        <p class="share-image-lead">ストーリーズにそのまま貼れる縦長の画像です</p>
+        <div id="imageWrap" class="image-wrap" hidden>
+          <img id="shareImage" alt="あなたの月星座の結果画像">
+          <p class="image-note">画像を長押しすると保存できます</p>
+          <button type="button" id="shareImageBtn" class="outline-btn" hidden>画像をシェアする</button>
+        </div>
+      </div>
 
-    <footer>© 2025 月星座診断</footer>
-  </div>
+      <div class="share-buttons">
+        <a id="shareX" href="#" target="_blank" rel="noopener" class="share-btn">Xでシェア</a>
+        <a id="shareLine" href="#" target="_blank" rel="noopener" class="share-btn">LINEで送る</a>
+      </div>
+
+      <div class="instagram-cta">
+        <p>12星座ぶんの月星座の話を、Instagramで配信しています</p>
+        <a href="https://www.instagram.com/hoshi_no_honyakuka/" target="_blank" rel="noopener" class="instagram-btn">Instagramを見る</a>
+      </div>
+
+      <p class="note">結果がしっくりこないときは、前後の星座も読んでみてください</p>
+    </section>
+
+    <section class="about">
+      <h2 class="section-title">月星座ってなに？</h2>
+      <p>ふだん「何座？」と聞かれて答えるのは、生まれたときに太陽があった星座（太陽星座）です。月星座は、生まれたときに月があった星座のこと。太陽星座が外に見せる顔なら、月星座は心の奥にある「素の自分」や、心の満たし方をあらわすといわれています。</p>
+      <ul class="zodiac-list" id="zodiacList"></ul>
+    </section>
+
+    <section class="tonight-section" aria-labelledby="tonightTitle">
+      <h2 class="section-title" id="tonightTitle">今夜の月</h2>
+      <div class="hero-moon" id="heroMoon">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+          <path d="M120 6 A114 114 0 0 1 120 234 A52 114 0 0 0 120 6Z" fill="#1F1A1A" fill-opacity="0.12"/>
+          <circle cx="120" cy="120" r="114" fill="none" stroke="#1F1A1A" stroke-width="1.6"/>
+          </svg>
+      </div>
+      <div class="tonight" id="tonight" hidden>
+          <p class="tonight-label"><span id="tonightSign"></span>・<span id="tonightPhase"></span></p>
+          <p class="tonight-msg" id="tonightMsg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer><img src="assets/logo.png" alt="moonya" class="logo-small" width="1338" height="220"><small>© 2025 moonya</small></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <script src="script.js"></script>

@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers（静的配信のみ）。出さないファイルは .assetsignore に書く
+  "name": "moonya-tokyo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
