@@ -263,6 +263,31 @@ select {
   text-underline-offset: 6px;
 }
 
+.line-kantei {
+  text-align: center;
+  margin: 48px 0;
+  padding: 32px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+}
+.line-kantei-title { font-size: 18px; font-weight: 500; letter-spacing: 0.08em; margin-bottom: 12px; }
+.line-kantei-signs { font-size: 15px; margin-bottom: 12px; }
+.line-kantei-x { margin: 0 0.5em; }
+.line-kantei-lead { font-size: 14px; margin-bottom: 20px; text-wrap: pretty; word-break: auto-phrase; }
+.line-kantei-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 34px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+.line-kantei-note { font-size: 12px; margin-top: 14px; text-wrap: pretty; word-break: auto-phrase; }
+
 .instagram-cta { text-align: center; margin-top: 48px; }
 .instagram-cta p { font-size: 14px; margin-bottom: 14px; text-wrap: pretty; }
 .instagram-btn {

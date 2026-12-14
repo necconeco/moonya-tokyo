@@ -296,7 +296,36 @@ function calculateMoonSign(year, month, day, hour, minute, prefIndex) {
   console.log(`Moon longitude: ${moon.lon}`);
   console.log(`Zodiac index: ${Math.floor(moon.lon / 30)}`);
 
+  // 同じ時刻の太陽の位置から、太陽星座も出す（LINE の鑑定の申し込みで使う）
+  const sun = Astronomy.SunPosition(time);
+  lastSunSign = getZodiacFromLongitude(sun.elon);
+
   return getZodiacFromLongitude(moon.lon);
+}
+
+let lastSunSign = null;
+
+// ===== LINE で太陽×月の鑑定を申し込む =====
+// LINE 公式アカウントの ID（@ から）。空のあいだは申し込みの枠を出さない
+const LINE_OA_ID = '';
+
+function updateLineKantei(sunSign, moonSign, birth) {
+  const box = document.getElementById('lineKantei');
+  if (!LINE_OA_ID || !sunSign) {
+    box.hidden = true;
+    return;
+  }
+  document.getElementById('kanteiSun').textContent = sunSign.name;
+  document.getElementById('kanteiMoon').textContent = moonSign.name;
+  const text = [
+    '太陽×月の鑑定をお願いします。',
+    `太陽星座｜${sunSign.name}`,
+    `月星座｜${moonSign.name}`,
+    `生まれ：${birth}`
+  ].join('\n');
+  document.getElementById('lineKanteiBtn').href =
+    `https://line.me/R/oaMessage/${encodeURIComponent(LINE_OA_ID)}/?${encodeURIComponent(text)}`;
+  box.hidden = false;
 }
 
 // Google スプレッドシートにデータを送信
@@ -366,6 +395,10 @@ birthForm.addEventListener('submit', function(e) {
 
   // シェアリンクを更新
   updateShareLinks(moonSign.name);
+
+  // LINE の鑑定の申し込み
+  updateLineKantei(lastSunSign, moonSign,
+    `${year}/${month}/${day} ${hour}:${String(minute).padStart(2, '0')} ${prefectures[prefIndex].name}`);
 
   // 結果セクションを表示
   resultSection.hidden = false;
@@ -657,3 +690,7 @@ initializeSelects();
 renderTonight();
 renderHeroPhases();
 document.getElementById('zodiacList').innerHTML = zodiacSigns.map(z => `<li>${glyphSvg(z.name, 40)}<span>${z.name}</span></li>`).join('');
+
+document.getElementById('lineKanteiBtn').addEventListener('click', function() {
+  if (typeof gtag === 'function') gtag('event', 'line_kantei_click');
+});
