@@ -325,6 +325,12 @@ function updateLineKantei(sunSign, moonSign, birth) {
   ].join('\n');
   document.getElementById('lineKanteiBtn').href =
     `https://line.me/R/oaMessage/${encodeURIComponent(LINE_OA_ID)}/?${encodeURIComponent(text)}`;
+  // パソコンでは LINE アプリが開けない（LINE のトップページに飛ぶ）ので、スマホでの申し込みを案内する
+  const isPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  document.getElementById('lineKanteiBtn').hidden = !isPhone;
+  document.getElementById('lineKanteiNote').hidden = !isPhone;
+  document.getElementById('lineKanteiPc').hidden = isPhone;
   box.hidden = false;
 }
 

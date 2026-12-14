@@ -286,6 +286,8 @@ select {
   font-size: 15px;
   letter-spacing: 0.14em;
 }
+.line-kantei-pc { font-size: 14px; text-wrap: pretty; word-break: auto-phrase; }
+.line-kantei-btn[hidden], .line-kantei-note[hidden], .line-kantei-pc[hidden] { display: none; }
 .line-kantei-note { font-size: 12px; margin-top: 14px; text-wrap: pretty; word-break: auto-phrase; }
 
 .instagram-cta { text-align: center; margin-top: 48px; }
