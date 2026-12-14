@@ -307,7 +307,7 @@ let lastSunSign = null;
 
 // ===== LINE で太陽×月の鑑定を申し込む =====
 // LINE 公式アカウントの ID（@ から）。空のあいだは申し込みの枠を出さない
-const LINE_OA_ID = '';
+const LINE_OA_ID = '@878zgfzr';
 
 function updateLineKantei(sunSign, moonSign, birth) {
   const box = document.getElementById('lineKantei');
