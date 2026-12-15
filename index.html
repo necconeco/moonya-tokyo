@@ -113,9 +113,26 @@
         <a id="shareLine" href="#" target="_blank" rel="noopener" class="share-btn">LINEで送る</a>
       </div>
 
+      <div class="line-cta">
+        <p class="line-pair">太陽星座 <span id="sunSignName"></span> × 月星座 <span id="moonSignName"></span></p>
+        <h3 class="line-title">「太陽×月」の無料鑑定</h3>
+        <p class="line-lead">外に見せる顔（太陽）と、素の自分（月）。ふたつを合わせた鑑定を、LINEでお届けします。</p>
+        <div class="aikotoba-box">
+          <span class="aikotoba-label">あいことば</span>
+          <strong id="aikotoba" class="aikotoba"></strong>
+          <button type="button" id="copyAikotoba" class="copy-btn">コピー</button>
+        </div>
+        <p id="copyNote" class="copy-note" aria-live="polite"></p>
+        <a href="https://line.me/R/ti/p/@878zgfzr" id="lineButton" target="_blank" rel="noopener" class="line-btn">LINEで無料鑑定を受け取る</a>
+        <p class="line-note">友だち追加のあと、あいことばを送ってください</p>
+      </div>
+
       <div class="instagram-cta">
-        <p>12星座ぶんの月星座の話を、Instagramで配信しています</p>
-        <a href="https://www.instagram.com/hoshi_no_honyakuka/" target="_blank" rel="noopener" class="instagram-btn">Instagramを見る</a>
+        <p>12星座ぶんの月星座の話を、InstagramとThreadsで配信しています</p>
+        <div class="sns-buttons">
+          <a href="https://www.instagram.com/moo.n.nya/" target="_blank" rel="noopener" class="instagram-btn">Instagram</a>
+          <a href="https://www.threads.net/@moo.n.nya" target="_blank" rel="noopener" class="instagram-btn">Threads</a>
+        </div>
       </div>
 
       <p class="note">結果がしっくりこないときは、前後の星座も読んでみてください</p>
@@ -125,6 +142,8 @@
       <h2 class="section-title">月星座ってなに？</h2>
       <p>ふだん「何座？」と聞かれて答えるのは、生まれたときに太陽があった星座（太陽星座）です。月星座は、生まれたときに月があった星座のこと。太陽星座が外に見せる顔なら、月星座は心の奥にある「素の自分」や、心の満たし方をあらわすといわれています。</p>
       <ul class="zodiac-list" id="zodiacList"></ul>
+      <p class="zodiac-hint">星座をタップすると、中身が読めます</p>
+
     </section>
 
     <section class="tonight-section" aria-labelledby="tonightTitle">
@@ -142,7 +161,19 @@
     </section>
   </main>
 
-  <footer><img src="assets/logo.png" alt="moonya" class="logo-small" width="1338" height="220"><small>© 2025 moonya</small></footer>
+  <dialog class="zodiac-dialog" id="zodiacDialog" aria-labelledby="detailSign">
+    <div class="zodiac-detail" id="zodiacDetail"></div>
+  </dialog>
+
+  <footer>
+    <img src="assets/logo.png" alt="moonya" class="logo-small" width="1338" height="220">
+    <nav class="footer-links" aria-label="moonyaのSNS">
+      <a href="https://www.instagram.com/moo.n.nya/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.threads.net/@moo.n.nya" target="_blank" rel="noopener">Threads</a>
+      <a href="https://line.me/R/ti/p/@878zgfzr" target="_blank" rel="noopener">LINE</a>
+    </nav>
+    <small>© 2026 moonya</small>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <script src="script.js"></script>
