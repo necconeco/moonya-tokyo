@@ -299,6 +299,16 @@ function calculateMoonSign(year, month, day, hour, minute, prefIndex) {
   return getZodiacFromLongitude(moon.lon);
 }
 
+
+// 太陽星座を計算（日本時間で入力された日時）
+function calculateSunSign(year, month, day, hour, minute) {
+  const date = new Date(Date.UTC(year, month - 1, day, hour - 9, minute, 0));
+  const sun = Astronomy.SunPosition(Astronomy.MakeTime(date));
+  return getZodiacFromLongitude(sun.elon);
+}
+
+const LINE_ADD_URL = 'https://line.me/R/ti/p/@878zgfzr';
+
 // Google スプレッドシートにデータを送信
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyYDkEX_SeQdbVJKpmppr124wkt6Y1TQUyHTuoF8-hAqq4q_x1mflEuXiwgbm-xoV-E/exec';
 
@@ -340,6 +350,7 @@ birthForm.addEventListener('submit', function(e) {
 
   // 月星座を計算
   const moonSign = calculateMoonSign(year, month, day, hour, minute, prefIndex);
+  const sunSign = calculateSunSign(year, month, day, hour, minute);
 
   // スプレッドシートにデータ送信
   sendToSheet({
@@ -363,6 +374,10 @@ birthForm.addEventListener('submit', function(e) {
   document.getElementById('resultStress').textContent = moonSign.stress;
   document.getElementById('resultHonne').textContent = moonSign.honne;
   document.getElementById('imageWrap').hidden = true;
+  document.getElementById('sunSignName').textContent = sunSign.name;
+  document.getElementById('moonSignName').textContent = moonSign.name;
+  document.getElementById('aikotoba').textContent = `${sunSign.name}×${moonSign.name}`;
+  document.getElementById('copyNote').textContent = '';
 
   // シェアリンクを更新
   updateShareLinks(moonSign.name);
@@ -611,6 +626,55 @@ document.getElementById('shareImageBtn').addEventListener('click', async functio
 });
 
 
+
+// ===== 12星座の一覧：タップでポップアップ =====
+function renderZodiacList() {
+  const list = document.getElementById('zodiacList');
+  list.innerHTML = zodiacSigns.map((z, i) =>
+    `<li><button type="button" class="zodiac-btn" data-index="${i}" aria-haspopup="dialog">${glyphSvg(z.name, 40)}<span>${z.name}</span></button></li>`
+  ).join('');
+  list.addEventListener('click', function(e) {
+    const btn = e.target.closest('.zodiac-btn');
+    if (btn) showZodiacDetail(zodiacSigns[Number(btn.dataset.index)]);
+  });
+
+  const dialog = document.getElementById('zodiacDialog');
+  // 外側（暗いところ）をタップしたら閉じる
+  dialog.addEventListener('click', function(e) {
+    if (e.target === dialog) dialog.close();
+  });
+}
+
+function showZodiacDetail(z) {
+  const dialog = document.getElementById('zodiacDialog');
+  const panel = document.getElementById('zodiacDetail');
+  panel.innerHTML = `
+    <button type="button" class="detail-x" aria-label="とじる">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="detail-head">
+      <span class="detail-glyph">${glyphSvg(z.name, 36)}</span>
+      <p class="detail-label">月星座</p>
+      <p class="detail-sign" id="detailSign">${z.name}</p>
+      <p class="detail-catch">${z.catch}</p>
+    </div>
+    <p class="detail-desc">${z.description}</p>
+    <dl class="detail-list">
+      <div><dt>安心できるもの</dt><dd>${z.comfort}</dd></div>
+      <div><dt>回復法</dt><dd>${z.recovery}</dd></div>
+      <div><dt>本音のサイン</dt><dd>${z.honne}</dd></div>
+      <div><dt>疲れのサイン</dt><dd>${z.stress}</dd></div>
+    </dl>
+    <button type="button" class="outline-btn detail-close">とじる</button>`;
+  panel.querySelectorAll('.detail-x, .detail-close').forEach(b => b.addEventListener('click', () => dialog.close()));
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
+  }
+  panel.scrollTop = 0;
+}
+
 // ===== 今夜の月（夜9時・東京の月の位置） =====
 const TONIGHT_MESSAGES = {
   '牡羊座': '思い立ったら、すぐ動いていい夜。',
@@ -652,8 +716,23 @@ function renderTonight() {
   }
 }
 
+document.getElementById('copyAikotoba').addEventListener('click', async function() {
+  const text = document.getElementById('aikotoba').textContent;
+  const note = document.getElementById('copyNote');
+  try {
+    await navigator.clipboard.writeText(text);
+    note.textContent = 'コピーしました';
+  } catch (e) {
+    note.textContent = '長押しでコピーしてください';
+  }
+});
+
+document.getElementById('lineButton').addEventListener('click', function() {
+  if (typeof gtag === 'function') gtag('event', 'line_click', { aikotoba: document.getElementById('aikotoba').textContent });
+});
+
 // 初期化
 initializeSelects();
 renderTonight();
 renderHeroPhases();
-document.getElementById('zodiacList').innerHTML = zodiacSigns.map(z => `<li>${glyphSvg(z.name, 40)}<span>${z.name}</span></li>`).join('');
+renderZodiacList();
