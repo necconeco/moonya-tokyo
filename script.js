@@ -645,6 +645,8 @@ function renderZodiacList() {
   });
 }
 
+const MOON_PAGE_SLUGS = { '牡羊座': 'aries', '牡牛座': 'taurus', '双子座': 'gemini', '蟹座': 'cancer', '獅子座': 'leo', '乙女座': 'virgo', '天秤座': 'libra', '蠍座': 'scorpio', '射手座': 'sagittarius', '山羊座': 'capricorn', '水瓶座': 'aquarius', '魚座': 'pisces' };
+
 function showZodiacDetail(z) {
   const dialog = document.getElementById('zodiacDialog');
   const panel = document.getElementById('zodiacDetail');
@@ -665,6 +667,7 @@ function showZodiacDetail(z) {
       <div><dt>本音のサイン</dt><dd>${z.honne}</dd></div>
       <div><dt>疲れのサイン</dt><dd>${z.stress}</dd></div>
     </dl>
+    <a class="zodiac-more" href="/moon/${MOON_PAGE_SLUGS[z.name]}/">月星座｜${z.name}のページを読む</a>
     <button type="button" class="outline-btn detail-close">とじる</button>`;
   panel.querySelectorAll('.detail-x, .detail-close').forEach(b => b.addEventListener('click', () => dialog.close()));
   if (typeof dialog.showModal === 'function') {
@@ -692,8 +695,18 @@ const TONIGHT_MESSAGES = {
 };
 
 function phaseName(angle) {
-  const names = ['新月', '三日月', '上弦の月', '十三夜', '満月', '寝待月', '下弦の月', '有明月'];
-  return names[Math.floor(((angle + 22.5) % 360) / 45)];
+  // 新月・上弦・満月・下弦は、ちょうどの日の前後1日ほど（±12°）だけその名前にする
+  const a = ((angle % 360) + 360) % 360;
+  if (a < 12 || a >= 348) return '新月';
+  if (a < 45) return '三日月';
+  if (a < 78) return '満ちていく月';
+  if (a < 102) return '上弦の月';
+  if (a < 168) return '満ちていく月';
+  if (a < 192) return '満月';
+  if (a < 258) return '欠けていく月';
+  if (a < 282) return '下弦の月';
+  if (a < 315) return '欠けていく月';
+  return '有明月';
 }
 
 function renderTonight() {
