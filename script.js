@@ -645,6 +645,8 @@ function renderZodiacList() {
   });
 }
 
+const MOON_PAGE_SLUGS = { '牡羊座': 'aries', '牡牛座': 'taurus', '双子座': 'gemini', '蟹座': 'cancer', '獅子座': 'leo', '乙女座': 'virgo', '天秤座': 'libra', '蠍座': 'scorpio', '射手座': 'sagittarius', '山羊座': 'capricorn', '水瓶座': 'aquarius', '魚座': 'pisces' };
+
 function showZodiacDetail(z) {
   const dialog = document.getElementById('zodiacDialog');
   const panel = document.getElementById('zodiacDetail');
@@ -665,6 +667,7 @@ function showZodiacDetail(z) {
       <div><dt>本音のサイン</dt><dd>${z.honne}</dd></div>
       <div><dt>疲れのサイン</dt><dd>${z.stress}</dd></div>
     </dl>
+    <a class="zodiac-more" href="/moon/${MOON_PAGE_SLUGS[z.name]}/">月星座｜${z.name}のページを読む</a>
     <button type="button" class="outline-btn detail-close">とじる</button>`;
   panel.querySelectorAll('.detail-x, .detail-close').forEach(b => b.addEventListener('click', () => dialog.close()));
   if (typeof dialog.showModal === 'function') {
