@@ -695,8 +695,18 @@ const TONIGHT_MESSAGES = {
 };
 
 function phaseName(angle) {
-  const names = ['新月', '三日月', '上弦の月', '十三夜', '満月', '寝待月', '下弦の月', '有明月'];
-  return names[Math.floor(((angle + 22.5) % 360) / 45)];
+  // 新月・上弦・満月・下弦は、ちょうどの日の前後1日ほど（±12°）だけその名前にする
+  const a = ((angle % 360) + 360) % 360;
+  if (a < 12 || a >= 348) return '新月';
+  if (a < 45) return '三日月';
+  if (a < 78) return '満ちていく月';
+  if (a < 102) return '上弦の月';
+  if (a < 168) return '満ちていく月';
+  if (a < 192) return '満月';
+  if (a < 258) return '欠けていく月';
+  if (a < 282) return '下弦の月';
+  if (a < 315) return '欠けていく月';
+  return '有明月';
 }
 
 function renderTonight() {
