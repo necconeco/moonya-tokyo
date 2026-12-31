@@ -361,11 +361,10 @@ birthForm.addEventListener('submit', function(e) {
   });
 
   // 結果を表示
-  const signIndex = zodiacSigns.indexOf(moonSign);
   currentSign = moonSign;
-  currentPhase = phaseForSign(signIndex);
-  document.getElementById('resultMoon').innerHTML = moonPhaseSvg(currentPhase, 120, 1.4);
-  document.getElementById('resultGlyph').innerHTML = glyphSvg(moonSign.name, 26);
+  const print = document.getElementById('resultPrint');
+  print.src = printUrl(moonSign.name);
+  print.alt = `${moonSign.name}をモチーフにした木版画`;
   document.getElementById('resultSign').textContent = moonSign.name;
   document.getElementById('resultDescription').textContent = moonSign.description;
   document.getElementById('resultRecovery').textContent = moonSign.recovery;
@@ -392,12 +391,6 @@ birthForm.addEventListener('submit', function(e) {
 // ===== 月の満ち欠けの線画 =====
 const INK = '#1F1A1A';
 let currentSign = null;
-let currentPhase = 0;
-
-// 星座ごとに満ち欠けを少しずつずらす（Instagram投稿と同じ並び）
-function phaseForSign(index) {
-  return (index + 0.5) / 12;
-}
 
 // t: 0=新月 → 0.5=満月 → 1=新月
 function moonPhasePath(t, c, r) {
@@ -486,11 +479,6 @@ function glyphSvg(name, size) {
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 
-function renderHeroPhases() {
-  const wrap = document.getElementById('heroPhases');
-  wrap.innerHTML = [0.12, 0.3, 0.5, 0.7, 0.88].map(t => moonPhaseSvg(t, 22, 1.1)).join('');
-}
-
 // ===== シェア用画像（1080×1920、ストーリーズ向け）=====
 const logoImage = new Image();
 logoImage.src = 'assets/logo.png';
@@ -516,83 +504,78 @@ function wrapLines(ctx, text, maxWidth) {
   return lines;
 }
 
-async function buildShareImage(sign, phase) {
+// 星座ごとの木版画（assets/print/）
+function printUrl(name) {
+  return `assets/print/${MOON_PAGE_SLUGS[name]}.webp`;
+}
+
+async function buildShareImage(sign) {
   const W = 1080, H = 1920;
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
   const font = (weight, size) => `${weight} ${size}px 'Zen Maru Gothic', sans-serif`;
+  const print = new Image();
+  print.src = printUrl(sign.name);
 
   try {
     await Promise.all([
-      document.fonts.load(font(700, 200), sign.name),
-      document.fonts.load(font(500, 46), sign.recovery),
-      logoImage.decode()
+      document.fonts.load(font(500, 160), sign.name + '月星座'),
+      document.fonts.load(font(500, 50), sign.recovery),
+      logoImage.decode(),
+      print.decode()
     ]);
   } catch (e) {
-    // フォントやロゴが読めなくても画像はつくる
+    // フォントや絵が読めなくても画像はつくる
   }
 
-  ctx.fillStyle = '#F2E5E5';
+  // 紙と帯
+  ctx.fillStyle = '#F9F0EC';
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = INK;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#F4D8D8';
+  ctx.fillRect(0, 1290, W, H - 1290);
 
-  if (logoImage.complete && logoImage.naturalWidth) {
-    const lw = 300;
-    const lh = lw * logoImage.naturalHeight / logoImage.naturalWidth;
-    ctx.drawImage(logoImage, (W - lw) / 2, 250, lw, lh);
+  // 木版画（中央）
+  if (print.complete && print.naturalWidth) {
+    const pw = 640, ph = pw * print.naturalHeight / print.naturalWidth;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(print, (W - pw) / 2, 120, pw, ph);
+    ctx.globalCompositeOperation = 'source-over';
   }
 
-  ctx.font = font(500, 44);
-  ctx.fillStyle = '#6B5F5F';
-  ctx.fillText('わたしの月星座は', W / 2, 520);
-
-  const size = 260, sw = 5;
-  const c = size / 2, r = c - sw;
-  ctx.save();
-  ctx.translate((W - size) / 2, 580);
-  ctx.fillStyle = 'rgba(31, 26, 26, 0.14)';
-  ctx.fill(new Path2D(moonPhasePath(phase, c, r)));
-  ctx.beginPath();
-  ctx.arc(c, c, r, 0, Math.PI * 2);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = sw;
-  ctx.stroke();
-  ctx.restore();
-
-  // 星座記号
-  ctx.save();
-  const gs = 96;
-  ctx.translate((W - gs) / 2, 870);
-  ctx.scale(gs / 100, gs / 100);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 3.4;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  (ZODIAC_GLYPHS[sign.name] || []).forEach(d => ctx.stroke(new Path2D(d)));
-  ctx.restore();
-
+  // 横書きの題字。「月星座｜」と星座名を1行で中央に
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  const label = '月星座｜';
+  ctx.font = font(500, 54);
+  const lw0 = ctx.measureText(label).width;
+  ctx.font = font(500, 138);
+  const sw = ctx.measureText(sign.name).width;
+  const x0 = (W - lw0 - sw) / 2;
   ctx.fillStyle = INK;
-  ctx.font = font(700, 180);
-  ctx.fillText(sign.name, W / 2, 1150);
+  ctx.fillText(sign.name, x0 + lw0, 1212);
+  ctx.font = font(500, 54);
+  ctx.fillStyle = '#B5566C';
+  ctx.fillText(label, x0, 1204);
 
-  ctx.fillRect(W / 2 - 50, 1210, 100, 3);
-
-  ctx.font = font(700, 36);
+  // 帯の文字
+  ctx.textAlign = 'left';
+  ctx.font = font(500, 36);
   ctx.fillStyle = '#6B5F5F';
-  ctx.fillText('心が疲れたときは', W / 2, 1310);
-
-  ctx.font = font(500, 46);
+  ctx.fillText('心が疲れたときは', 90, 1390);
+  ctx.font = font(500, 50);
   ctx.fillStyle = INK;
   const lines = (sign.recoveryLines || []).flatMap(l => wrapLines(ctx, l, 900));
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1390 + i * 76));
+  lines.forEach((l, i) => ctx.fillText(l, 90, 1474 + i * 80));
 
-  ctx.font = font(500, 40);
-  ctx.fillStyle = '#6B5F5F';
-  ctx.fillText('あなたの月星座は moonya.tokyo で', W / 2, 1700);
+  if (logoImage.complete && logoImage.naturalWidth) {
+    const lw = 230;
+    ctx.drawImage(logoImage, 84, 1708, lw, lw * logoImage.naturalHeight / logoImage.naturalWidth);
+  }
+  ctx.textAlign = 'right';
+  ctx.font = font(500, 34);
+  ctx.fillText('moonya.tokyo で診断できます', 990, 1738);
 
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
@@ -602,7 +585,7 @@ let shareBlob = null;
 document.getElementById('makeImage').addEventListener('click', async function() {
   if (!currentSign) return;
   this.disabled = true;
-  shareBlob = await buildShareImage(currentSign, currentPhase);
+  shareBlob = await buildShareImage(currentSign);
   this.disabled = false;
   if (!shareBlob) return;
   const img = document.getElementById('shareImage');
@@ -747,5 +730,4 @@ document.getElementById('lineButton').addEventListener('click', function() {
 // 初期化
 initializeSelects();
 renderTonight();
-renderHeroPhases();
 renderZodiacList();

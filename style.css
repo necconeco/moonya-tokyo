@@ -1,16 +1,18 @@
 /*
 VOICE  やさしく静か。余白と細い線で語る
 IDEA   Instagramの投稿と同じ「1枚の紙」が縦に続くページ
-PICTURE 大きな月の線画。結果も投稿の1枚と同じ組み方
-COLOUR ground #F2E5E5 一色の地に ink #1F1A1A の線と文字、補足は muted
+PICTURE 木版画。上に絵、下に横書きの題字（縦書きは使わない）
+COLOUR 紙の色 #F9F0EC の地に ink #1F1A1A の線と文字。木版画（紫×ローズ）は表紙と結果だけ、帯は band
 TYPE   Zen Maru Gothic のみ。見出しは大きく字間広め
 */
 :root {
-  --ground: #F2E5E5;
+  --ground: #F9F0EC;
   --ink: #1F1A1A;
   --muted: #6B5F5F;
   --hairline: #D8C6C6;
   --field: #9C8A8A;
+  --band: #F4D8D8;
+  --accent: #B5566C;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
@@ -47,9 +49,25 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 44px 24px 8px;
+  padding: 32px 24px 8px;
   gap: 12px;
 }
+
+/* 上に木版画、下に横書きの題字（トップと同じ組み方） */
+.book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.print {
+  width: clamp(200px, 56vw, 300px);
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.hero .print { width: clamp(210px, 60vw, 310px); margin-bottom: 4px; }
+.hero .eyebrow { color: var(--accent); font-weight: 500; }
 
 .logo { width: 160px; height: auto; display: block; margin-bottom: 14px; }
 
@@ -76,11 +94,11 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 }
 
 h1 {
-  font-size: clamp(36px, 10vw, 52px);
-  font-weight: 700;
+  font-size: clamp(40px, 11.6vw, 58px);
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  margin-right: -0.14em;
+  letter-spacing: 0.1em;
+  margin-right: -0.1em;
 }
 
 .lead {
@@ -187,29 +205,35 @@ select {
 /* ===== 3枚目：結果（投稿の1枚と同じ組み方） ===== */
 .result { animation: rise 0.8s ease both; }
 
-.result-head { text-align: center; margin-bottom: 24px; }
-
-.result-moon svg { width: 72px; height: 72px; display: block; margin: 0 auto 14px; }
+.result-head { text-align: center; margin-bottom: 28px; background: var(--ground); }
 
 .result-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  margin-bottom: 18px;
   font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.24em;
 }
-.result-glyph { display: inline-flex; }
 
+.result-title { display: flex; align-items: baseline; justify-content: center; white-space: nowrap; }
+.result-label { font-size: clamp(18px, 4.8vw, 22px); font-weight: 500; color: var(--accent); letter-spacing: 0.1em; line-height: 1.2; }
 .result-sign {
-  font-size: clamp(38px, 10vw, 46px);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.1em;
-  margin-right: -0.1em;
+  font-size: clamp(40px, 11.6vw, 58px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  margin-right: -0.08em;
 }
 
-.result-catch { font-size: 15px; font-weight: 500; letter-spacing: 0.06em; margin-top: 2px; }
+/* 投稿と同じ下の帯。画面の端から端まで */
+.result-catch {
+  margin: 22px calc(50% - 50vw) 0;
+  padding: 20px 24px;
+  background: var(--band);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
 
 .rule { display: block; width: 40px; height: 1.5px; background: var(--ink); margin: 12px auto 0; }
 
@@ -300,7 +324,7 @@ select {
   gap: 10px 14px;
   margin: 22px 0 4px;
   padding: 14px 16px;
-  background: var(--surface, #FAF4F3);
+  background: var(--band);
   border-radius: 14px;
 }
 .aikotoba-label { font-size: 12px; color: var(--muted); letter-spacing: 0.2em; }

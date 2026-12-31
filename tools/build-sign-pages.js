@@ -10,11 +10,9 @@ const pick = (re) => { const m = src.match(re); if (!m) throw new Error('script.
 const data = new Function(
   pick(/const zodiacSigns = \[[\s\S]*?\n\];/) + '\n' +
   pick(/const INK = [^\n]*/) + '\n' +
-  pick(/function moonPhasePath[\s\S]*?\n}/) + '\n' +
-  pick(/function moonPhaseSvg[\s\S]*?\n}/) + '\n' +
   pick(/const ZODIAC_GLYPHS = \{[\s\S]*?\n\};/) + '\n' +
   pick(/function glyphSvg[\s\S]*?\n}/) + '\n' +
-  'return { zodiacSigns, moonPhaseSvg, glyphSvg };'
+  'return { zodiacSigns, glyphSvg };'
 )();
 const extra = JSON.parse(fs.readFileSync(path.join(__dirname, 'sign-pages.json'), 'utf8'));
 const SITE = 'https://moonya.tokyo';
@@ -46,7 +44,7 @@ function page(s) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Article', headline: `月星座｜${s.name}`, description: desc, inLanguage: 'ja', url, image: `${SITE}/assets/ogp.png`, dateModified: today, publisher: { '@type': 'Organization', name: 'moonya', url: SITE + '/' } },
+      { '@type': 'Article', headline: `月星座｜${s.name}`, description: desc, inLanguage: 'ja', url, image: `${SITE}/assets/ogp/${s.slug}.jpg`, dateModified: today, publisher: { '@type': 'Organization', name: 'moonya', url: SITE + '/' } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: '月星座診断', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: `月星座｜${s.name}`, item: url }
@@ -66,9 +64,9 @@ ${GA}
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${SITE}/assets/ogp.png">
+  <meta property="og:image" content="${SITE}/assets/ogp/${s.slug}.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F2E5E5">
+  <meta name="theme-color" content="#F9F0EC">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,11 +84,11 @@ ${GA}
 
   <main>
     <section class="sign-hero">
-      <div class="sign-moon" aria-hidden="true">${data.moonPhaseSvg((s.index + 0.5) / 12, 72, 1.2)}</div>
-      <p class="sign-glyph" aria-hidden="true">${data.glyphSvg(s.name, 30)}</p>
-      <h1><span class="sign-label">月星座</span>${s.name}</h1>
-      <p class="sign-catch">${esc(s.catch)}</p>
-      <span class="rule" aria-hidden="true"></span>
+      <div class="book">
+        <img src="/assets/print/${s.slug}.webp" alt="${s.name}をモチーフにした木版画" class="print" width="672" height="972" fetchpriority="high">
+        <h1 class="book-title result-title"><span class="result-label">月星座｜</span><span class="result-sign">${s.name}</span></h1>
+      </div>
+      <p class="result-catch">${esc(s.catch)}</p>
       <p class="sign-desc">${esc(s.description)}</p>
     </section>
 
