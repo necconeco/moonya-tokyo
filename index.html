@@ -16,10 +16,10 @@
   <meta property="og:title" content="月星座診断｜moonya">
   <meta property="og:description" content="生年月日と出生時間から、あなたの月星座を無料で診断。">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#F2E5E5">
+  <meta name="theme-color" content="#F9F0EC">
   <link rel="canonical" href="https://moonya.tokyo/">
   <meta property="og:url" content="https://moonya.tokyo/">
-  <meta property="og:image" content="https://moonya.tokyo/assets/ogp.png">
+  <meta property="og:image" content="https://moonya.tokyo/assets/ogp/top.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -31,7 +31,7 @@
 <body>
   <header class="hero">
     <img src="assets/logo.png" alt="moonya" class="logo" width="1338" height="220">
-    <div class="phases" aria-hidden="true" id="heroPhases"></div>
+    <img src="assets/print/top.webp" alt="太陽の髪どめのボブの女の子と、三日月の髪どめの長い髪の女の子が背中合わせでいる絵" class="print" width="672" height="972" fetchpriority="high">
     <p class="eyebrow">月星座でわかる、素の自分</p>
     <h1>月星座診断</h1>
     <p class="lead">外に見せる顔ではなく、心の奥にある<br>「素の自分」の星を調べます。</p>
@@ -70,11 +70,12 @@
 
     <section id="result" class="result" hidden aria-live="polite">
       <div class="result-head">
-        <div class="result-moon" id="resultMoon" aria-hidden="true"></div>
-        <div class="result-tag"><span class="result-glyph" id="resultGlyph" aria-hidden="true"></span><span>あなたの月星座</span></div>
-        <p class="result-sign" id="resultSign">蟹座</p>
+        <p class="result-tag">あなたの月星座は</p>
+        <div class="book">
+          <img id="resultPrint" src="" alt="" class="print" width="672" height="972">
+          <p class="book-title result-title"><span class="result-label">月星座｜</span><span class="result-sign" id="resultSign">蟹座</span></p>
+        </div>
         <p class="result-catch" id="resultCatch"></p>
-        <span class="rule" aria-hidden="true"></span>
       </div>
 
       <p id="resultDescription" class="result-desc"></p>
